@@ -15,6 +15,7 @@ def teardown(exception):
     """Remove the current session after each request"""
     storage.close()
 
+
 @app.route('/hbnb', strict_slashes=False)
 def hbnb():
     """Show filters and places"""
@@ -23,6 +24,7 @@ def hbnb():
         states=storage.all(State).values(),
         amenities=storage.all(Amenity).values(),
         places=storage.all(Place).values())
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
